@@ -31,5 +31,6 @@ jobs:
       - name: Install & Build Frontend
         working-directory: frontend
         run: |
-          npm install
+          rm -rf node_modules package-lock.json
+          npm install --include=optional
           npm run build

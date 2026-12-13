@@ -7,8 +7,8 @@ RUN apt-get update && apt-get install -y curl && \
     apt-get install -y nodejs && \
     rm -rf /var/lib/apt/lists/*
 
-COPY frontend/package*.json ./frontend/
-RUN cd frontend && npm install
+COPY frontend/package.json ./frontend/
+RUN cd frontend && npm install --include=optional
 
 COPY frontend ./frontend
 RUN cd frontend && npm run build
